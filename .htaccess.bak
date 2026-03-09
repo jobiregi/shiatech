@@ -1,0 +1,72 @@
+# .htaccess - Comprehensive Security Configuration
+
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Force HTTPS (Uncomment when SSL certificate is installed)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Security Headers
+<IfModule mod_headers.c>
+    # HSTS - Force HTTPS for 1 year (31536000 seconds)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    
+    # Prevent MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # Prevent clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    
+    # Enable XSS protection
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # Content Security Policy - Restrict resources
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self'"
+    
+    # Referrer Policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Permissions Policy
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Protect sensitive files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "(^#.*#|\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist|git|env|htaccess|htpasswd|yml|yaml|json|lock|md)|~)$">
+    Order allow,deny
+    Deny from all
+    Satisfy All
+</FilesMatch>
+
+# Protect includes and config folders
+<IfModule mod_rewrite.c>
+    RewriteRule ^includes/.*$ - [F,L]
+    RewriteRule ^config/.*$ - [F,L]
+    RewriteRule ^utils/.*$ - [F,L]
+</IfModule>
+
+# Disable directory browsing
+Options -Indexes
+
+# Limit file upload size
+php_value upload_max_filesize 5M
+php_value post_max_size 6M
+php_value max_execution_time 300
+
+# Hide PHP version
+php_flag expose_php Off
+
+# Protect against slowloris attacks
+<IfModule mod_reqtimeout.c>
+    RequestReadTimeout header=20-40,MinRate=500 body=20-40,MinRate=500
+</IfModule>
+
+# Custom error pages
+ErrorDocument 403 /403.php
+ErrorDocument 404 /404.php
+ErrorDocument 500 /500.php

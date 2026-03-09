@@ -1,0 +1,23 @@
+# Secure uploads folder - Only allow access to image files
+Order Deny,Allow
+Deny from all
+
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|bmp|ico)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Prevent PHP execution
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|cgi|py|rb|asp|aspx|sh|bat|exe)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Disable directory browsing
+Options -Indexes
+
+# Prevent access to .htaccess itself
+<Files ~ "^\.ht">
+    Order allow,deny
+    Deny from all
+</Files>

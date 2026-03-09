@@ -1,0 +1,26 @@
+# robots.txt for Shiatech
+
+User-agent: *
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /config/
+Disallow: /utils/
+Disallow: /cron/
+Disallow: /temp/
+Disallow: /uploads/
+Disallow: /*.php$
+Disallow: /*.sql$
+Disallow: /*.log$
+Disallow: /?*
+
+Allow: /css/
+Allow: /js/
+Allow: /images/
+Allow: /*.js$
+Allow: /*.css$
+
+# Sitemap
+Sitemap: http://localhost/shiatech/sitemap.xml
+
+# Crawl delay
+Crawl-delay: 10

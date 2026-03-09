@@ -1,0 +1,549 @@
+/* ==== GLOBAL RESET ==== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #0a0e17;
+    --secondary: #00d8ff;
+    --accent: #ff375f;
+    --light: #f5f5f5;
+    --dark: #060912;
+    --gray: #2a2e3a;
+    --success: #00ff9d;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--primary);
+    color: var(--light);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* HEADER */
+header {
+    background: rgba(6,9,18,0.95);
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    border-bottom: 1px solid var(--secondary);
+    z-index: 1000;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-text {
+    font-size: 1.6rem;
+    font-weight: 700;
+    background: linear-gradient(to right, var(--secondary), var(--success));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav a {
+    color: var(--light);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+/* HERO */
+.hero {
+    padding: 180px 0 100px;
+    text-align: center;
+    background: radial-gradient(circle at 30% 20%, rgba(0,216,255,0.1), transparent 50%);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    margin-top: 15px;
+}
+
+.btn-primary {
+    background: var(--secondary);
+    color: var(--dark);
+}
+
+.btn-primary:hover {
+    background: var(--success);
+}
+
+/* CARDS */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--gray);
+    padding: 2rem;
+    border-radius: 8px;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--secondary);
+}
+
+/* FOOTER */
+footer {
+    background: var(--dark);
+    padding: 3rem 0;
+    margin-top: 80px;
+}
+
+/* Better Mobile Responsiveness */
+@media (max-width: 768px) {
+    /* Navigation */
+    .nav-menu {
+        display: none;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .nav-buttons .btn-primary {
+        display: none;
+    }
+    
+    .mobile-menu.active {
+        left: 0;
+    }
+    
+    /* Hero Section */
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .hero-buttons .btn {
+        width: 100%;
+    }
+    
+    /* Stats Grid */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .stat-number {
+        font-size: 1.8rem;
+    }
+    
+    /* Section Titles */
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    /* Cards Grid */
+    .services-grid,
+    .products-grid,
+    .workforce-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    /* About Section */
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .about-image {
+        order: -1;
+    }
+    
+    .experience-badge {
+        width: 100px;
+        height: 100px;
+        padding: 15px;
+        bottom: 10px;
+        right: 10px;
+    }
+    
+    .experience-badge .years {
+        font-size: 1.5rem;
+    }
+    
+    /* Booking Section */
+    .booking-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .booking-info,
+    .booking-form {
+        padding: 30px 20px;
+    }
+    
+    /* Contact Section */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .info-card {
+        padding: 20px;
+    }
+    
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .footer-about {
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .newsletter-form button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Small phones */
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .service-card,
+    .product-card,
+    .worker-card {
+        padding: 20px 15px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .back-to-top {
+        width: 40px;
+        height: 40px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* Tablet Improvements */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .services-grid,
+    .products-grid,
+    .workforce-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Fix for very small devices */
+@media (max-width: 360px) {
+    .hero-title {
+        font-size: 1.5rem;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .logo-text {
+        font-size: 1.2rem;
+    }
+}
+
+/* Improve touch targets for mobile */
+@media (max-width: 768px) {
+    .nav-link,
+    .mobile-nav-link,
+    .btn,
+    .service-link,
+    .product-card .btn,
+    .worker-card .btn {
+        min-height: 44px;
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    input,
+    select,
+    textarea {
+        font-size: 16px !important; /* Prevents zoom on iOS */
+    }
+}
+
+/* Better image handling */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Improved card layouts for mobile */
+.service-card,
+.product-card,
+.worker-card {
+    height: auto;
+    margin-bottom: 0;
+}
+
+.product-image {
+    height: 180px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Better spacing for mobile */
+.container {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+section {
+    padding: 50px 0;
+}
+
+@media (max-width: 768px) {
+    section {
+        padding: 40px 0;
+    }
+    
+    .section-header {
+        margin-bottom: 30px;
+    }
+}
+
+/* Fix for overlapping elements */
+.navbar {
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+.main-content {
+    padding-top: 70px;
+}
+
+/* Improved mobile menu */
+.mobile-menu {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background: white;
+    z-index: 999;
+    overflow-y: auto;
+    transition: left 0.3s ease;
+}
+
+.mobile-menu.active {
+    left: 0;
+}
+
+.mobile-nav-menu {
+    padding: 20px;
+}
+
+.mobile-nav-link {
+    padding: 15px 0;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Fix for alerts on mobile */
+.alert {
+    margin: 10px 0 20px;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+}
+
+/* Improved form spacing on mobile */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px;
+}
+
+/* Better button sizing on mobile */
+.btn-block {
+    width: 100%;
+}
+
+/* Fix for tables on mobile */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Loading state improvements */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.loading::after {
+    content: '';
+    width: 40px;
+    height: 40px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Modal responsiveness */
+.modal-content {
+    width: 90%;
+    max-width: 500px;
+    margin: 50px auto;
+}
+
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        margin: 30px auto;
+    }
+}
+
+/* Fix for absolute positioned elements */
+@media (max-width: 768px) {
+    .experience-badge {
+        width: 80px;
+        height: 80px;
+        font-size: 0.8rem;
+    }
+    
+    .experience-badge .years {
+        font-size: 1.2rem;
+    }
+}
+
+/* Improve readability on mobile */
+p, li {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    p, li {
+        font-size: 0.95rem;
+    }
+}
+
+/* Fix for flexbox gaps on older browsers */
+@supports not (gap: 20px) {
+    .services-grid,
+    .products-grid,
+    .workforce-grid {
+        margin: -10px;
+    }
+    
+    .service-card,
+    .product-card,
+    .worker-card {
+        margin: 10px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar,
+    .mobile-menu,
+    .footer,
+    .back-to-top,
+    .btn {
+        display: none !important;
+    }
+    
+    body {
+        padding: 0;
+        margin: 0;
+    }
+    
+    .main-content {
+        margin: 0;
+        padding: 20px;
+    }
+}
